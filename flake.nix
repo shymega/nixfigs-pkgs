@@ -58,7 +58,7 @@
     };
   };
   inputs = {
-    nixpkgs.url = "https://flakehub.com/f/NixOS/nixpkgs/*";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:NixOS/nixpkgs?ref=nixpkgs-unstable";
     nixpkgs-master.url = "github:NixOS/nixpkgs?ref=master";
     nixpkgs-shymega.url = "github:shymega/nixpkgs?ref=shymega/staging";
