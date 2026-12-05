@@ -105,14 +105,24 @@
         enableSSL = false;
         enableInterop = false;
       };
-      hyprland = relinkPatchedDeps (hyprnixPkgs.hyprland.override {glaze-hyprland = glazeHyprland;});
+      hyprlandGuiutils = relinkPatchedDeps hyprnixPkgs.hyprland-guiutils;
+      # hyprland's own postInstall wraps its binary with hyprland-guiutils
+      # on PATH -- a runtime dependency wired in via `.override`, not
+      # buildInputs/propagatedBuildInputs, so relinkPatchedDeps alone can't
+      # reach it. Without this override it keeps resolving to hyprnix's
+      # stock hyprland-guiutils, which pulls in the stock (broken)
+      # hyprtoolkit and fails the whole build.
+      hyprland = relinkPatchedDeps (hyprnixPkgs.hyprland.override {
+        glaze-hyprland = glazeHyprland;
+        "hyprland-guiutils" = hyprlandGuiutils;
+      });
     in
       if hyprnixPkgs ? aquamarine
       then
         hyprnixPkgs
         // {
           inherit aquamarine hyprland hyprlock hyprtoolkit;
-          hyprland-guiutils = relinkPatchedDeps hyprnixPkgs.hyprland-guiutils;
+          hyprland-guiutils = hyprlandGuiutils;
           hyprlauncher = relinkPatchedDeps hyprlauncher;
           hyprpaper = relinkPatchedDeps hyprnixPkgs.hyprpaper;
           hyprpolkitagent = relinkPatchedDeps hyprnixPkgs.hyprpolkitagent;
