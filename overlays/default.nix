@@ -25,7 +25,7 @@
     dzr-taskwarrior-recur.overlays.default
     (import ./hyprland {inherit inputs lib;})
     nix-alien.overlays.default
-    nix-cachyos-kernel.overlays.pinned
+    nix-cachyos-kernel.overlays.default
     nix-doom-emacs-unstraightened.overlays.default
     nur.overlays.default
     (import ./openclaw {inherit inputs;})
