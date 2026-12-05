@@ -72,6 +72,13 @@
             else dep
         ) (old.propagatedBuildInputs or []);
       });
+      # hyprlauncher's CMakeLists.txt also pkg_check_modules()s libdrm,
+      # pixman-1, icu-uc and fontconfig directly, none of which its own
+      # nix/default.nix buildInputs provide (same upstream-regression
+      # pattern as hyprtoolkit above).
+      hyprlauncher = hyprnixPkgs.hyprlauncher.overrideAttrs (old: {
+        buildInputs = (old.buildInputs or []) ++ [prev.libdrm prev.pixman prev.icu prev.fontconfig];
+      });
       # None of these expose aquamarine/hyprtoolkit as `.override`-able
       # arguments, so the patched builds have to be swapped in afterwards
       # via overrideAttrs.
@@ -106,7 +113,7 @@
         // {
           inherit aquamarine hyprland hyprlock hyprtoolkit;
           hyprland-guiutils = relinkPatchedDeps hyprnixPkgs.hyprland-guiutils;
-          hyprlauncher = relinkPatchedDeps hyprnixPkgs.hyprlauncher;
+          hyprlauncher = relinkPatchedDeps hyprlauncher;
           hyprpaper = relinkPatchedDeps hyprnixPkgs.hyprpaper;
           hyprpolkitagent = relinkPatchedDeps hyprnixPkgs.hyprpolkitagent;
           hyprpwcenter = relinkPatchedDeps hyprnixPkgs.hyprpwcenter;
