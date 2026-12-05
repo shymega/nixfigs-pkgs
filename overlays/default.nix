@@ -51,17 +51,25 @@
       # confirms can flash Hyprland's "lockdead" screen. The real fix
       # (hyprwm/hyprlock#1052, unmerged) makes that a graceful, logged exit(1)
       # instead of an abort. hyprlock has no aquamarine dependency, so this
-      # just needs the patch, not relinkAquamarine.
+      # just needs the patch, not relinkPatchedDeps.
       hyprlock = hyprnixPkgs.hyprlock.overrideAttrs (old: {
         patches = (old.patches or []) ++ [../pkgs/hyprlock/hyprlock-graceful-disconnect.patch];
       });
-      # None of these expose aquamarine as an `.override`-able argument, so
-      # the patched build has to be swapped in afterwards via overrideAttrs.
-      relinkAquamarine = pkg: let
-        swap = dep:
-          if lib.getName dep == lib.getName aquamarine
-          then aquamarine
-          else dep;
+      # v0.7.0 dropped `wayland` from buildInputs while CMakeLists.txt still
+      # pkg_check_modules()s wayland-client directly, so the stock package
+      # fails to configure (hyprwm/hyprtoolkit upstream regression).
+      hyprtoolkitFixed = hyprnixPkgs.hyprtoolkit.overrideAttrs (old: {
+        buildInputs = (old.buildInputs or []) ++ [prev.wayland];
+      });
+      # None of these expose aquamarine/hyprtoolkit as `.override`-able
+      # arguments, so the patched builds have to be swapped in afterwards
+      # via overrideAttrs.
+      patchedDeps = [aquamarine hyprtoolkitFixed];
+      relinkPatchedDeps = pkg: let
+        swap = dep: let
+          match = lib.findFirst (d: lib.getName d == lib.getName dep) null patchedDeps;
+        in
+          if match != null then match else dep;
       in
         pkg.overrideAttrs (old: {
           buildInputs = map swap (old.buildInputs or []);
@@ -77,21 +85,21 @@
         enableSSL = false;
         enableInterop = false;
       };
-      hyprland = relinkAquamarine (hyprnixPkgs.hyprland.override {glaze-hyprland = glazeHyprland;});
+      hyprland = relinkPatchedDeps (hyprnixPkgs.hyprland.override {glaze-hyprland = glazeHyprland;});
+      hyprtoolkit = relinkPatchedDeps hyprtoolkitFixed;
     in
       if hyprnixPkgs ? aquamarine
       then
         hyprnixPkgs
         // {
-          inherit aquamarine hyprland hyprlock;
-          hyprland-guiutils = relinkAquamarine hyprnixPkgs.hyprland-guiutils;
-          hyprlauncher = relinkAquamarine hyprnixPkgs.hyprlauncher;
-          hyprpaper = relinkAquamarine hyprnixPkgs.hyprpaper;
-          hyprpolkitagent = relinkAquamarine hyprnixPkgs.hyprpolkitagent;
-          hyprpwcenter = relinkAquamarine hyprnixPkgs.hyprpwcenter;
-          hyprshutdown = relinkAquamarine (hyprnixPkgs.hyprshutdown.override {glaze = glazeHyprland;});
-          hyprtoolkit = relinkAquamarine hyprnixPkgs.hyprtoolkit;
-          xdg-desktop-portal-hyprland = relinkAquamarine hyprnixPkgs.xdg-desktop-portal-hyprland;
+          inherit aquamarine hyprland hyprlock hyprtoolkit;
+          hyprland-guiutils = relinkPatchedDeps hyprnixPkgs.hyprland-guiutils;
+          hyprlauncher = relinkPatchedDeps hyprnixPkgs.hyprlauncher;
+          hyprpaper = relinkPatchedDeps hyprnixPkgs.hyprpaper;
+          hyprpolkitagent = relinkPatchedDeps hyprnixPkgs.hyprpolkitagent;
+          hyprpwcenter = relinkPatchedDeps hyprnixPkgs.hyprpwcenter;
+          hyprshutdown = relinkPatchedDeps (hyprnixPkgs.hyprshutdown.override {glaze = glazeHyprland;});
+          xdg-desktop-portal-hyprland = relinkPatchedDeps hyprnixPkgs.xdg-desktop-portal-hyprland;
           # nixpkgs' hyprshot wraps whatever `hyprland` it was called with;
           # point it at the overlay's patched derivation instead.
           hyprshot = prev.hyprshot.override {inherit hyprland;};
