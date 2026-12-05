@@ -80,7 +80,9 @@
         swap = dep: let
           match = lib.findFirst (d: lib.getName d == lib.getName dep) null patchedDeps;
         in
-          if match != null then match else dep;
+          if match != null
+          then match
+          else dep;
       in
         pkg.overrideAttrs (old: {
           buildInputs = map swap (old.buildInputs or []);
