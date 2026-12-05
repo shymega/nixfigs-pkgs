@@ -52,8 +52,21 @@
       # (hyprwm/hyprlock#1052, unmerged) makes that a graceful, logged exit(1)
       # instead of an abort. hyprlock has no aquamarine dependency, so this
       # just needs the patch, not relinkPatchedDeps.
+      #
+      # The pinned hyprlock revision also predates upstream commit 5a8cc09
+      # ("defines: remove using namespace Hyprgraphcs"), so its global
+      # `using namespace Hyprgraphics;` in src/defines.hpp clashes with the
+      # `Hyprgraphics::CImage` class added by newer hyprgraphics, making
+      # hyprlock's own widget `CImage` an ambiguous reference and failing
+      # the build. Backport that commit's header changes until the pin
+      # catches up.
       hyprlock = hyprnixPkgs.hyprlock.overrideAttrs (old: {
-        patches = (old.patches or []) ++ [../pkgs/hyprlock/hyprlock-graceful-disconnect.patch];
+        patches =
+          (old.patches or [])
+          ++ [
+            ../pkgs/hyprlock/hyprlock-graceful-disconnect.patch
+            ../pkgs/hyprlock/hyprlock-hyprgraphics-namespace-clash.patch
+          ];
       });
       # v0.7.0 dropped `wayland` from buildInputs while CMakeLists.txt still
       # pkg_check_modules()s wayland-client directly, so the stock package
