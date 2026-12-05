@@ -57,14 +57,25 @@
       });
       # v0.7.0 dropped `wayland` from buildInputs while CMakeLists.txt still
       # pkg_check_modules()s wayland-client directly, so the stock package
-      # fails to configure (hyprwm/hyprtoolkit upstream regression).
-      hyprtoolkitFixed = hyprnixPkgs.hyprtoolkit.overrideAttrs (old: {
+      # fails to configure (hyprwm/hyprtoolkit upstream regression). Also
+      # relink its own propagated aquamarine to the patched one above, so
+      # this is the single fully-patched derivation every other package
+      # below gets relinked to -- a package relinked to some other,
+      # not-yet-aquamarine-patched hyprtoolkit would resolve to a
+      # different (and wrongly-aquamarine'd) derivation than `pkgs.hyprtoolkit`.
+      hyprtoolkit = hyprnixPkgs.hyprtoolkit.overrideAttrs (old: {
         buildInputs = (old.buildInputs or []) ++ [prev.wayland];
+        propagatedBuildInputs = map (
+          dep:
+            if lib.getName dep == lib.getName aquamarine
+            then aquamarine
+            else dep
+        ) (old.propagatedBuildInputs or []);
       });
       # None of these expose aquamarine/hyprtoolkit as `.override`-able
       # arguments, so the patched builds have to be swapped in afterwards
       # via overrideAttrs.
-      patchedDeps = [aquamarine hyprtoolkitFixed];
+      patchedDeps = [aquamarine hyprtoolkit];
       relinkPatchedDeps = pkg: let
         swap = dep: let
           match = lib.findFirst (d: lib.getName d == lib.getName dep) null patchedDeps;
@@ -86,7 +97,6 @@
         enableInterop = false;
       };
       hyprland = relinkPatchedDeps (hyprnixPkgs.hyprland.override {glaze-hyprland = glazeHyprland;});
-      hyprtoolkit = relinkPatchedDeps hyprtoolkitFixed;
     in
       if hyprnixPkgs ? aquamarine
       then
