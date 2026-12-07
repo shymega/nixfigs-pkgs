@@ -98,8 +98,9 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-cachyos-kernel = {
+      # Keeps its own nixpkgs so `overlays.pinned` matches upstream's
+      # binary cache; see overlays/cachyos.
       url = "github:xddxdd/nix-cachyos-kernel?ref=release";
-      inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-openclaw = {
       url = "github:openclaw/nix-openclaw";

@@ -5,8 +5,9 @@
 _final: prev: {
   # Applied via `kernelPackagesExtensions` so it reaches every kernel package
   # set this nixpkgs builds with `linuxKernel.packagesFor` (e.g. the
-  # `linuxPackages_6_18` LTS kernel). nix-cachyos-kernel's pinned overlay
-  # uses its own nixpkgs and already signs tp_smapi itself.
+  # `linuxPackages_6_18` LTS kernel). nix-cachyos-kernel's pinned package
+  # sets come from its own nixpkgs, so overlays/cachyos applies these
+  # extensions to them explicitly.
   kernelPackagesExtensions =
     (prev.kernelPackagesExtensions or [])
     ++ [
