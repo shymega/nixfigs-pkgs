@@ -113,7 +113,7 @@
       url = "github:Alexays/Waybar?rev=d1144f04c8663eb00443276a2de284f2bb3877d3";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    atuin.url = "github:atuinsh/atuin?ref=v18.26.0";
+    atuin.url = "github:atuinsh/atuin?ref=v18.27.0";
     flox.url = "github:flox/flox?ref=latest";
   };
 }
