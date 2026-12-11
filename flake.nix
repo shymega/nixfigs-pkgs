@@ -110,7 +110,7 @@
       url = "github:shymega/hyprnix?ref=shymega/nix-gcc-stdenv-fixes";
     };
     waybar = {
-      url = "github:Alexays/Waybar?rev=d1144f04c8663eb00443276a2de284f2bb3877d3";
+      url = "github:Alexays/Waybar?rev=5be86bc23f09cb9ae8d73cff5c56aa50c669e1cc";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     atuin.url = "github:atuinsh/atuin?ref=v18.27.0";
