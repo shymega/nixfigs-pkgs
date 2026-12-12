@@ -137,16 +137,16 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1796776653,
-        "narHash": "sha256-EtPCr5eTN3iHDosE2iGyjSWT0IaanJk82mneF1Xz5VQ=",
+        "lastModified": 1797036991,
+        "narHash": "sha256-J2AeVX58Sfl0WgbAJMfhv7OL3vPsF46LpvTyKqZ6KL0=",
         "owner": "atuinsh",
         "repo": "atuin",
-        "rev": "c9e63c69c97ed06e4005f68339c7171572cbb8c4",
+        "rev": "fb681dc1252676e2557a5c5c8e1badad794255bf",
         "type": "github"
       },
       "original": {
         "owner": "atuinsh",
-        "ref": "v18.27.0",
+        "ref": "v18.28.0",
         "repo": "atuin",
         "type": "github"
       }
