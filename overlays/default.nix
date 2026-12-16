@@ -21,6 +21,7 @@
     agenix.overlays.default
     atuin.overlays.default
     breezy-desktop.overlays.default
+    (import ./claude-code {inherit inputs;})
     devenv.overlays.default
     dzr-taskwarrior-recur.overlays.default
     (import ./hyprland {inherit inputs lib;})
