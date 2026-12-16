@@ -88,6 +88,7 @@
       url = "github:shymega/shypkgs-public";
       inputs.nixfigs-helpers.follows = "nixfigs-helpers";
       inputs.nixpkgs.follows = "nixpkgs";
+      inputs.nixpkgs-master.follows = "nixpkgs-master";
     };
     nix-doom-emacs-unstraightened = {
       url = "github:marienz/nix-doom-emacs-unstraightened";
