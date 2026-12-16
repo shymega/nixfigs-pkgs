@@ -113,6 +113,11 @@
       url = "github:Alexays/Waybar?rev=5be86bc23f09cb9ae8d73cff5c56aa50c669e1cc";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    claude-code = {
+      # Keeps its own nixpkgs so its packages match what upstream pushes
+      # to claude-code.cachix.org; see overlays/claude-code.
+      url = "github:sadjow/claude-code-nix";
+    };
     atuin.url = "github:atuinsh/atuin?ref=v18.28.0";
     flox.url = "github:flox/flox?ref=latest";
   };
