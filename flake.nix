@@ -94,7 +94,7 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     devenv = {
-      url = "github:cachix/devenv?ref=latest";
+      url = "github:cachix/devenv?ref=v2.4.0";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-cachyos-kernel = {
@@ -119,6 +119,6 @@
       url = "github:sadjow/claude-code-nix";
     };
     atuin.url = "github:atuinsh/atuin?ref=v18.28.0";
-    flox.url = "github:flox/flox?ref=latest";
+    flox.url = "github:flox/flox?ref=v1.21.1";
   };
 }
