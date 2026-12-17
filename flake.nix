@@ -64,6 +64,9 @@
     nixpkgs-shymega.url = "github:shymega/nixpkgs?ref=shymega/staging";
     nixfigs-helpers = {
       url = "github:shymega/nixfigs-helpers";
+      # Break the nixfigs-helpers -> nixfigs-pkgs cycle by pointing it
+      # back at this flake.
+      inputs.nixfigs-pkgs.follows = "";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     flake-compat.follows = "nixfigs-helpers/flake-compat";
