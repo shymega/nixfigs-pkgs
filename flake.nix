@@ -86,6 +86,9 @@
     };
     shypkgs-public = {
       url = "github:shymega/shypkgs-public";
+      # Break the shypkgs-public -> nixfigs-pkgs cycle by pointing it
+      # back at this flake.
+      inputs.nixfigs-pkgs.follows = "";
       inputs.nixfigs-helpers.follows = "nixfigs-helpers";
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.nixpkgs-master.follows = "nixpkgs-master";
