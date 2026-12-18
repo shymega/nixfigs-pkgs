@@ -125,7 +125,7 @@
       # to claude-code.cachix.org; see overlays/claude-code.
       url = "github:sadjow/claude-code-nix";
     };
-    atuin.url = "github:atuinsh/atuin?ref=v18.28.0";
+    atuin.url = "github:atuinsh/atuin?ref=v18.29.0";
     flox.url = "github:flox/flox?ref=v1.21.1";
   };
 }
