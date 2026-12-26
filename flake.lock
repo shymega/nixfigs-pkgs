@@ -1272,11 +1272,11 @@
         "xdph": "xdph"
       },
       "locked": {
-        "lastModified": 1798055764,
-        "narHash": "sha256-UoWsaww69QNei7vvlBxESg9sZGBZD3bM2zY6prMxm38=",
+        "lastModified": 1798316476,
+        "narHash": "sha256-GX83Aq1jOc3HacKtNw87OCP/OffBFXbHbeBOwGkHPQM=",
         "owner": "shymega",
         "repo": "hyprnix",
-        "rev": "ccb2685a5592dea33a42d52b7ebb3c7f75765b28",
+        "rev": "30581003f5644555202573507abe60e864c607cb",
         "type": "github"
       },
       "original": {
@@ -1578,16 +1578,16 @@
         ]
       },
       "locked": {
-        "lastModified": 1796579340,
-        "narHash": "sha256-lz0FiUWYaguQrIT2R3MKNiT5uQ+l8eclz9SRDWFMp9k=",
+        "lastModified": 1798296913,
+        "narHash": "sha256-KqnPj15adIUNtD7LwJlPkgAt4LogIV5TPc2EjbbGdG0=",
         "owner": "hyprwm",
         "repo": "hyprtoolkit",
-        "rev": "954ad520a378e50827e342ca25c7b5230cfe40e4",
+        "rev": "de8cb1b67e9189f07d4d9f28d51becd29c63ac90",
         "type": "github"
       },
       "original": {
         "owner": "hyprwm",
-        "ref": "v0.8.0",
+        "ref": "v0.9.0",
         "repo": "hyprtoolkit",
         "type": "github"
       }
