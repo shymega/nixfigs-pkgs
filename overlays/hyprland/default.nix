@@ -51,16 +51,10 @@
   # not-yet-aquamarine-patched hyprtoolkit would resolve to a
   # different (and wrongly-aquamarine'd) derivation than `pkgs.hyprtoolkit`.
   #
-  # The screencopy patch backports upstream fd151889 (hyprwm/hyprtoolkit
-  # #219): an unqualified SPixelBuffer in readPixels()'s return type is
-  # ambiguous under newer GCC and fails to compile. Drop it once the
-  # hyprnix pin includes that commit.
+  # The screencopy namespace fix (hyprwm/hyprtoolkit no. 219) that used to
+  # be backported here as a patch is included as of the v0.9.0 pin, so
+  # the patch itself was dropped -- applying it now fails as already-applied.
   hyprtoolkit = hyprnixPkgs.hyprtoolkit.overrideAttrs (old: {
-    patches =
-      (old.patches or [])
-      ++ [
-        ../../pkgs/hyprtoolkit/hyprtoolkit-screencopy-spixelbuffer-namespace.patch
-      ];
     buildInputs = (old.buildInputs or []) ++ [prev.wayland];
     propagatedBuildInputs = map (
       dep:
