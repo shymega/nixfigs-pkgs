@@ -1882,11 +1882,11 @@
         "treefmt-nix": "treefmt-nix_2"
       },
       "locked": {
-        "lastModified": 1798323015,
-        "narHash": "sha256-uLt72AGytpznsM5sF1koxD4So/Fhfusr8YGkZRr4uuA=",
+        "lastModified": 1798323053,
+        "narHash": "sha256-k0fDNRJN/gO5UrwZ99YmU+Ujxf62fD1F+iYfegp/a4E=",
         "owner": "shymega",
         "repo": "nixfigs-helpers",
-        "rev": "7629073c2e8fe6899bc3c9aeaaf49a2a87949fe4",
+        "rev": "d17133435b25e575fb56c32ff09496a3759f5886",
         "type": "github"
       },
       "original": {
