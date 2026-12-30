@@ -2221,6 +2221,7 @@
         "nixpkgs-shymega": "nixpkgs-shymega",
         "nixpkgs-unstable": "nixpkgs-unstable",
         "nur": "nur",
+        "shypkgs-private": "shypkgs-private",
         "shypkgs-public": "shypkgs-public",
         "waybar": "waybar"
       }
@@ -2277,6 +2278,30 @@
       "original": {
         "owner": "oxalica",
         "repo": "rust-overlay",
+        "type": "github"
+      }
+    },
+    "shypkgs-private": {
+      "inputs": {
+        "nixfigs-helpers": [
+          "nixfigs-helpers"
+        ],
+        "nixfigs-pkgs": [],
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1798659423,
+        "narHash": "sha256-x71FP4uRG9dHKgxeMZ/5d1z3Vtr7kZA4W78XnNWvNng=",
+        "owner": "shymega",
+        "repo": "shypkgs-private",
+        "rev": "46ab2cfa6a5ef9d329afcb4a5d783b435ef624fb",
+        "type": "github"
+      },
+      "original": {
+        "owner": "shymega",
+        "repo": "shypkgs-private",
         "type": "github"
       }
     },

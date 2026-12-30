@@ -96,6 +96,14 @@
       inputs.nixpkgs.follows = "nixpkgs";
       inputs.nixpkgs-master.follows = "nixpkgs-master";
     };
+    shypkgs-private = {
+      url = "github:shymega/shypkgs-private";
+      # Break the shypkgs-private -> nixfigs-pkgs cycle by pointing it
+      # back at this flake.
+      inputs.nixfigs-pkgs.follows = "";
+      inputs.nixfigs-helpers.follows = "nixfigs-helpers";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     nix-doom-emacs-unstraightened = {
       url = "github:marienz/nix-doom-emacs-unstraightened";
       inputs.nixpkgs.follows = "nixpkgs";

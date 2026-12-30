@@ -30,6 +30,7 @@
     nix-doom-emacs-unstraightened.overlays.default
     nur.overlays.default
     (import ./openclaw {inherit inputs;})
+    (import ./shypkgs-private {inherit inputs;})
     shypkgs-public.overlays.default
     waybar.overlays.default
   ];
